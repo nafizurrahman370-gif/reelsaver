@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reel Saver – Free Instagram Video Downloader (HD, No Login)</title>
+<meta name="description" content="Download public Instagram videos and reels in HD for free. Paste the link, tap download. No app, no login, no watermark.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://yourdomain.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Reel Saver – Free Instagram Video Downloader">
+<meta property="og:description" content="Paste a public Instagram link and save the video in HD. Fast, free, no login.">
+<meta property="og:url" content="https://yourdomain.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0716">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Reel Saver","url":"https://yourdomain.com/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is Reel Saver free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Downloading public videos is free and needs no account."}},
+{"@type":"Question","name":"Can I download private videos?","acceptedAnswer":{"@type":"Answer","text":"No. Only public posts and reels can be downloaded."}},
+{"@type":"Question","name":"Where are my downloads saved?","acceptedAnswer":{"@type":"Answer","text":"The video goes to your browser's default downloads folder, or your Photos/Files app on a phone."}},
+{"@type":"Question","name":"Is it legal to download Instagram videos?","acceptedAnswer":{"@type":"Answer","text":"Only save videos you own or have permission to use. The creator keeps all rights to their content."}}]}]}
+</script>
+<style>
+:root{
+  --bg:#f4eefc;--ink:#1d1030;--muted:#5b4d73;--accent:#d6249f;--accent2:#6a4cff;
+  --glass:rgba(255,255,255,.38);--glass-edge:rgba(255,255,255,.7);--shadow:rgba(60,20,120,.18);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0b0716;--ink:#f5efff;--muted:#b3a5cc;--accent:#ff4fc3;--accent2:#8a73ff;
+  --glass:rgba(255,255,255,.08);--glass-edge:rgba(255,255,255,.28);--shadow:rgba(0,0,0,.5);color-scheme:dark;}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Sora,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* animated liquid background */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;filter:url(#goo)}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.85;animation:drift 22s ease-in-out infinite alternate}
+.b1{width:46vmax;height:46vmax;left:-12vmax;top:-10vmax;background:radial-gradient(circle,var(--accent),transparent 68%)}
+.b2{width:40vmax;height:40vmax;right:-14vmax;top:12vmax;background:radial-gradient(circle,var(--accent2),transparent 68%);animation-duration:28s}
+.b3{width:36vmax;height:36vmax;left:20vw;bottom:-18vmax;background:radial-gradient(circle,#ff9a3c,transparent 68%);animation-duration:34s;opacity:.55}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(8vmax,6vmax) scale(1.15)}100%{transform:translate(-6vmax,10vmax) scale(.95)}}
+
+/* liquid glass */
+.glass{
+  position:relative;background:var(--glass);
+  -webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);
+  border:1px solid var(--glass-edge);border-radius:28px;
+  box-shadow:0 20px 50px -12px var(--shadow),inset 0 1px 1px rgba(255,255,255,.7),inset 0 -1px 2px rgba(255,255,255,.15),inset 0 0 22px rgba(255,255,255,.08);
+  overflow:hidden;isolation:isolate;
+  transition:transform .5s cubic-bezier(.2,.9,.3,1.2),box-shadow .5s;
+}
+.glass::before{ /* cursor-following specular sheen */
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.55),transparent 60%);
+}
+.glass:hover::before{opacity:.7}
+.glass.lift:hover{transform:translateY(-6px) scale(1.015);box-shadow:0 30px 60px -14px var(--shadow),inset 0 1px 1px rgba(255,255,255,.8)}
+
+/* nav */
+header{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(940px,calc(100% - 24px));z-index:10;
+  animation:drop .9s cubic-bezier(.2,.9,.3,1.1) both}
+header .glass{border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 22px}
+.logo{font-weight:800;text-decoration:none;letter-spacing:-.02em}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:6px}
+nav a{padding:8px 16px;border-radius:999px;text-decoration:none;font-size:.9rem;color:var(--muted);transition:background .3s,color .3s}
+nav a:hover{background:var(--glass);color:var(--ink)}
+@keyframes drop{from{opacity:0;transform:translate(-50%,-30px)}}
+
+main{max-width:960px;margin:0 auto;padding:0 20px}
+section{padding:70px 0}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-top:110px}
+h1{font-size:clamp(2.3rem,7vw,4.6rem);font-weight:800;line-height:1.05;letter-spacing:-.035em;max-width:14ch;margin-bottom:18px}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--accent),var(--accent2),var(--accent));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.sub{color:var(--muted);max-width:46ch;margin:0 auto 34px;font-size:1.05rem}
+.rise{animation:rise .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0)*120ms + 200ms)}
+@keyframes rise{from{opacity:0;transform:translateY(28px) scale(.98);filter:blur(8px)}}
+
+/* downloader card */
+.tool{width:100%;max-width:640px;padding:12px}
+.field{display:flex;gap:10px;flex-wrap:wrap}
+.field input{flex:1 1 240px;min-width:0;padding:17px 20px;border-radius:20px;border:1px solid var(--glass-edge);
+  background:rgba(255,255,255,.14);color:var(--ink);font:inherit;font-size:1rem;transition:box-shadow .3s,background .3s}
+.field input::placeholder{color:var(--muted)}
+.field input:focus{outline:none;background:rgba(255,255,255,.25);box-shadow:0 0 0 3px var(--accent)}
+.btn{position:relative;overflow:hidden;padding:17px 30px;border:0;border-radius:20px;font:inherit;font-weight:600;color:#fff;cursor:pointer;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 10px 24px -8px var(--accent),inset 0 1px 1px rgba(255,255,255,.5);
+  transition:transform .35s cubic-bezier(.2,.9,.3,1.4),box-shadow .35s}
+.btn:hover{transform:translateY(-2px) scale(1.04)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.75;cursor:progress}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:ripple .7s ease-out forwards;pointer-events:none}
+@keyframes ripple{to{transform:scale(4);opacity:0}}
+.spinner{display:none;width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-3px;margin-right:8px}
+.loading .spinner{display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+#msg{min-height:0;max-height:0;opacity:0;padding:0 8px;text-align:left;font-size:.95rem;color:var(--muted);
+  transition:max-height .5s,opacity .5s,padding .5s}
+#msg.show{max-height:90px;opacity:1;padding:14px 8px 4px}
+#msg.ok{color:#22b573}#msg.err{color:#ff5c7a}
+.note{margin-top:18px;font-size:.82rem;color:var(--muted);max-width:52ch}
+
+/* steps & features */
+h2{font-size:clamp(1.7rem,4.5vw,2.6rem);letter-spacing:-.03em;margin-bottom:10px;text-align:center}
+.lead{color:var(--muted);text-align:center;margin:0 auto 40px;max-width:50ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{padding:28px}
+.card h3{font-size:1.1rem;margin:12px 0 6px}
+.card p{color:var(--muted);font-size:.95rem}
+.ico{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:1.4rem;font-weight:800;color:#fff;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:inset 0 1px 1px rgba(255,255,255,.5)}
+
+/* faq */
+.faq{max-width:700px;margin:0 auto;display:grid;gap:12px}
+details{padding:0;border-radius:22px}
+summary{cursor:pointer;list-style:none;padding:20px 24px;font-weight:600;display:flex;justify-content:space-between;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;line-height:1;transition:transform .4s cubic-bezier(.2,.9,.3,1.4);color:var(--accent)}
+details[open] summary::after{transform:rotate(135deg)}
+details p{padding:0 24px 22px;color:var(--muted);animation:rise .5s both}
+
+footer{padding:50px 20px 40px;text-align:center;color:var(--muted);font-size:.85rem}
+footer a{margin:0 10px}
+
+/* scroll reveal */
+.reveal{opacity:0;transform:translateY(40px) scale(.97);filter:blur(6px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1),filter .9s;transition-delay:calc(var(--i,0)*110ms)}
+.reveal.in{opacity:1;transform:none;filter:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none;filter:none}
+}
+@media (max-width:560px){nav a:not(:last-child){display:none}.btn{width:100%}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="18"/>
+  <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"/></filter>
+</svg>
+<div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+
+<header>
+  <div class="glass">
+    <a class="logo" href="#top">Reel<span>Saver</span></a>
+    <nav aria-label="Main"><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#top">Download</a></nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <h1 class="rise" style="--d:0">Save any public <em>Instagram</em> video</h1>
+    <p class="sub rise" style="--d:1">Paste a link, tap download. HD quality, no login, no app to install.</p>
+
+    <div class="glass tool rise" style="--d:2">
+      <div class="field">
+        <input id="url" type="url" inputmode="url" autocomplete="off" placeholder="Paste Instagram link here" aria-label="Instagram video link">
+        <button class="btn" id="go" type="button"><span class="spinner"></span><span id="label">Download</span></button>
+      </div>
+      <div id="msg" role="status" aria-live="polite"></div>
+    </div>
+    <p class="note rise" style="--d:3">Only save videos you own or have permission to use. Creators keep all rights to their content.</p>
+  </section>
+
+  <section id="how">
+    <h2 class="reveal">Three steps, ten seconds</h2>
+    <p class="lead reveal">No sign-up. Works on phone and desktop.</p>
+    <div class="grid">
+      <div class="glass card lift reveal" style="--i:0"><div class="ico">1</div><h3>Copy the link</h3><p>In Instagram, tap Share on a public post or reel and choose Copy link.</p></div>
+      <div class="glass card lift reveal" style="--i:1"><div class="ico">2</div><h3>Paste it above</h3><p>Drop the link into the box at the top of this page.</p></div>
+      <div class="glass card lift reveal" style="--i:2"><div class="ico">3</div><h3>Tap Download</h3><p>The video is saved to your device in its original quality.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="reveal">Built to be fast and simple</h2>
+    <p class="lead reveal">Everything you need, nothing you don't.</p>
+    <div class="grid">
+      <div class="glass card lift reveal" style="--i:0"><div class="ico">⚡</div><h3>Quick</h3><p>Most videos are ready in a few seconds.</p></div>
+      <div class="glass card lift reveal" style="--i:1"><div class="ico">🔒</div><h3>No login</h3><p>We never ask for your Instagram password or account.</p></div>
+      <div class="glass card lift reveal" style="--i:2"><div class="ico">📱</div><h3>Any device</h3><p>Works in the browser on iPhone, Android, Windows and Mac.</p></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2 class="reveal">Questions</h2>
+    <p class="lead reveal">Quick answers before you start.</p>
+    <div class="faq">
+      <details class="glass reveal" style="--i:0"><summary>Is Reel Saver free?</summary><p>Yes. Downloading public videos is free and needs no account.</p></details>
+      <details class="glass reveal" style="--i:1"><summary>Can I download private videos?</summary><p>No. Only public posts and reels can be downloaded.</p></details>
+      <details class="glass reveal" style="--i:2"><summary>Where are my downloads saved?</summary><p>In your browser's downloads folder, or in Photos/Files on a phone.</p></details>
+      <details class="glass reveal" style="--i:3"><summary>Is this legal?</summary><p>Only save videos you own or have permission to use. The creator keeps all rights to their content.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© <span id="yr"></span> Reel Saver. Not affiliated with Instagram or Meta.</p>
+  <p style="margin-top:8px"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/dmca">Copyright / DMCA</a></p>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// liquid sheen follows cursor/touch
+document.querySelectorAll('.glass').forEach(el => {
+  el.addEventListener('pointermove', e => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+});
+
+// scroll reveal
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// downloader
+const go = document.getElementById('go'), msg = document.getElementById('msg'),
+      input = document.getElementById('url'), label = document.getElementById('label');
+function say(text, type){ msg.className = 'show ' + (type||''); msg.textContent = text; }
+
+go.addEventListener('click', async e => {
+  const r = go.getBoundingClientRect(), d = Math.max(r.width, r.height), s = document.createElement('span');
+  s.className = 'ripple'; s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;
+  go.appendChild(s); setTimeout(() => s.remove(), 700);
+
+  const url = input.value.trim();
+  if (!/^https:\/\/(www\.)?instagram\.com\/(p|reel|reels|tv)\//.test(url)) { say('Paste a valid public Instagram post or reel link.', 'err'); return; }
+  go.disabled = true; go.classList.add('loading'); label.textContent = 'Fetching'; say('Getting your video...');
+  try {
+    const res = await fetch('/api/download?url=' + encodeURIComponent(url));
+    if (!res.ok) throw new Error((await res.json()).error || 'Failed');
+    const blob = await res.blob(), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'video.mp4'; a.click();
+    say('Done! Your download has started.', 'ok');
+  } catch (err) { say('Could not download: ' + err.message, 'err'); }
+  go.disabled = false; go.classList.remove('loading'); label.textContent = 'Download';
+});
+input.addEventListener('keydown', e => { if (e.key === 'Enter') go.click(); });
+</script>
+</body>
+</html>
